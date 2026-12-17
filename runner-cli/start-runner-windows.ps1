@@ -5,7 +5,7 @@
 param(
     [Parameter(Mandatory = $true)]
     [string]$Token,
-    [string]$ServerUrl = "https://devstudio-51645421078.europe-west1.run.app"
+    [string]$ServerUrl = "https://devstudio.bugunai.com"
 )
 
 $RunnerFile = Join-Path $PSScriptRoot "devstudio-runner.mjs"

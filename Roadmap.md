@@ -1,7 +1,7 @@
 # DevStudio Yol Haritası (Roadmap)
 
 ## Gelecek Vizyonu ve Mimari İyileştirmeler
-- [ ] **Custom Domain Entegrasyonu:** Servisin `*.run.app` yerine `devstudio.bugunai.com` altında, otomatik SSL ve Cloud Run Domain Mapping ile konumlandırılması.
+- [x] **Custom Domain Entegrasyonu:** Servisin `*.run.app` yerine `devstudio.bugunai.com` altında, otomatik SSL ve Cloud Run Domain Mapping ile konumlandırılması.
 
 ## Ürünleştirme ve Geliştirici Deneyimi (DX)
 - [ ] **İnteraktif Kurulum Sihirbazı (Setup Wizard — `/setup`):**

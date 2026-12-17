@@ -31,8 +31,8 @@ export function LoginForm() {
             name="identifier"
             type="text"
             required
-            defaultValue="erhanayyildiz"
-            placeholder="ornek@email.com veya kullanıcı adı"
+            autoComplete="username"
+            placeholder={t("auth.identifierPlaceholder")}
             className="w-full pl-10 pr-4 py-3 rounded-2xl bg-slate-900/80 border border-slate-800 text-white text-sm placeholder:text-slate-600 focus:outline-none focus:border-cyan-500/60 focus:ring-1 focus:ring-cyan-500/40 transition-all"
           />
         </div>

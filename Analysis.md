@@ -864,5 +864,37 @@ Kullanıcının laptop/MacBook başında olmadan mobil telefon üzerinden `AllTr
 - Yerel Mac Runner süreci yeni `--add-dir` destekli sürümle yeniden başlatıldı.
 - **GitHub & Dağıtım Durumu (Kural 2 & 3):** Kullanıcı onayı olmadan push veya Cloud Run dağıtımı yapılmadı.
 
+---
+
+## 29. Özel Alan Adı (`devstudio.bugunai.com`) Geçişi, SSL Aktivasyonu ve Runner/Ortam URL Güncellemesi
+
+### 29.1. DNS & Cloud Run Domain Mapping
+- GoDaddy (`bugunai.com`) üzerine `CNAME devstudio → ghs.googlehosted.com` kaydı eklendi ve `dig @8.8.8.8` ile küresel yayılımı doğrulandı.
+- Zaman aşımına uğrayan eski domain eşlemesi (`2026-11-17`) yenilenerek Cloud Run üzerinde taze otomatik SSL sertifikası üretimi başlatıldı.
+
+### 29.2. Uygulama ve Runner URL Geçişi
+- `env.cloudrun.yaml` (gizli ortam dosyası, repoya eklenmez): `NEXTAUTH_URL` ve `NEXT_PUBLIC_APP_URL` değerleri `https://devstudio.bugunai.com` olarak güncellendi.
+- [components/chat/runner-setup-modal.tsx](file:///Users/erhanayyildiz/Desktop/Work/DevStudio/components/chat/runner-setup-modal.tsx): Varsayılan `origin` yedeği `https://devstudio.bugunai.com` yapıldı.
+- [runner-cli/devstudio-runner.mjs](file:///Users/erhanayyildiz/Desktop/Work/DevStudio/runner-cli/devstudio-runner.mjs), [runner-cli/start-runner-mac.sh](file:///Users/erhanayyildiz/Desktop/Work/DevStudio/runner-cli/start-runner-mac.sh) ve [runner-cli/start-runner-windows.ps1](file:///Users/erhanayyildiz/Desktop/Work/DevStudio/runner-cli/start-runner-windows.ps1): Varsayılan sunucu adresi `https://devstudio.bugunai.com` yapıldı.
+- [Roadmap.md](file:///Users/erhanayyildiz/Desktop/Work/DevStudio/Roadmap.md): Custom Domain Entegrasyonu tamamlandı (`[x]`) olarak işaretlendi.
+
+---
+
+## 30. `devstudio.bugunai.com` Lansman Hazırlığı: PII Temizliği, Landing Page, Yeni Kullanıcı Karşılama & PWA
+
+### 30.1. Tespit Edilen Lansman Eksikleri
+1. [app/(auth)/login/login-form.tsx](file:///Users/erhanayyildiz/Desktop/Work/DevStudio/app/(auth)/login/login-form.tsx) içinde `defaultValue="erhanayyildiz"` ve [app/(auth)/register/register-form.tsx](file:///Users/erhanayyildiz/Desktop/Work/DevStudio/app/(auth)/register/register-form.tsx) içinde kişisel örnek veriler (`Erhan Ayyıldız`, `erhan@example.com`) bulunmaktaydı.
+2. [app/page.tsx](file:///Users/erhanayyildiz/Desktop/Work/DevStudio/app/page.tsx) oturumsuz ziyaretçiyi ürün tanıtımı göstermeden doğrudan `/login` sayfasına yönlendirmekteydi.
+3. İlk kez kayıt olan ve henüz proje tanımlamayan kullanıcılar (`projects.length === 0`) sohbet ekranında yönlendirmesiz kalmaktaydı.
+4. Mobil "Ana Ekrana Ekle" (PWA) manifesti ve `devstudio.bugunai.com` OpenGraph/Twitter paylaşım meta verileri eksikti.
+
+### 30.2. Uygulanan Değişiklikler
+1. **Auth PII Temizliği & Mobil Kaydırma:** [login-form.tsx](file:///Users/erhanayyildiz/Desktop/Work/DevStudio/app/(auth)/login/login-form.tsx), [register-form.tsx](file:///Users/erhanayyildiz/Desktop/Work/DevStudio/app/(auth)/register/register-form.tsx), [app/(auth)/login/page.tsx](file:///Users/erhanayyildiz/Desktop/Work/DevStudio/app/(auth)/login/page.tsx) ve [app/(auth)/register/page.tsx](file:///Users/erhanayyildiz/Desktop/Work/DevStudio/app/(auth)/register/page.tsx) dosyalarından tüm kişisel varsayılan/örnek veriler temizlendi, kalan etiketler TR/EN i18n sözlüğüne bağlandı ve `h-[100dvh] overflow-y-auto overflow-x-hidden` ile küçük mobil ekranlarda rahat kaydırma sağlandı.
+2. **Çift Dilli (TR / EN) Landing Page:** [components/landing/landing-view.tsx](file:///Users/erhanayyildiz/Desktop/Work/DevStudio/components/landing/landing-view.tsx) oluşturuldu ve [app/page.tsx](file:///Users/erhanayyildiz/Desktop/Work/DevStudio/app/page.tsx) oturum kapalıyken bu sayfayı gösterecek şekilde güncellendi (Mobil-First `44px` hedefler, sıfır yatay kaydırma, canlı Onay Kartı önizlemesi, 4 özellik kartı, 3 adımda başlangıç).
+3. **Yeni Kullanıcı İlk Giriş Kartı:** [components/chat/chat-view.tsx](file:///Users/erhanayyildiz/Desktop/Work/DevStudio/components/chat/chat-view.tsx) içinde `projects.length === 0` durumunda **2 Dakikada Başla** karşılama kartı (Runner Kurulum Rehberi + İlk Projeni Ekle aksiyonları) eklendi ve proje tanımlanana kadar boş gönderim korundu.
+4. **PWA & SEO/OpenGraph:** [app/manifest.ts](file:///Users/erhanayyildiz/Desktop/Work/DevStudio/app/manifest.ts), [app/icon.svg](file:///Users/erhanayyildiz/Desktop/Work/DevStudio/app/icon.svg) ve [app/layout.tsx](file:///Users/erhanayyildiz/Desktop/Work/DevStudio/app/layout.tsx) ile `https://devstudio.bugunai.com` için PWA standalone desteği ve sosyal medya önizleme kartları eklendi.
+
+
+
 
 

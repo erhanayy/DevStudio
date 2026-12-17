@@ -41,7 +41,8 @@ export function RegisterForm() {
             name="fullName"
             type="text"
             required
-            placeholder="Erhan Ayyıldız"
+            autoComplete="name"
+            placeholder={t("auth.fullNamePlaceholder")}
             className="w-full pl-10 pr-4 py-3 rounded-2xl bg-slate-900/80 border border-slate-800 text-white text-sm placeholder:text-slate-600 focus:outline-none focus:border-cyan-500/60 focus:ring-1 focus:ring-cyan-500/40 transition-all"
           />
         </div>
@@ -49,7 +50,7 @@ export function RegisterForm() {
 
       <div>
         <label className="block text-xs font-semibold text-slate-300 mb-1.5">
-          E-posta Adresi
+          {t("auth.emailLabel")}
         </label>
         <div className="relative">
           <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
@@ -57,7 +58,8 @@ export function RegisterForm() {
             name="email"
             type="email"
             required
-            placeholder="erhan@example.com"
+            autoComplete="email"
+            placeholder={t("auth.emailPlaceholder")}
             className="w-full pl-10 pr-4 py-3 rounded-2xl bg-slate-900/80 border border-slate-800 text-white text-sm placeholder:text-slate-600 focus:outline-none focus:border-cyan-500/60 focus:ring-1 focus:ring-cyan-500/40 transition-all"
           />
         </div>
@@ -72,6 +74,7 @@ export function RegisterForm() {
           <input
             name="phone"
             type="tel"
+            autoComplete="tel"
             placeholder="+905xxxxxxxxx"
             className="w-full pl-10 pr-4 py-3 rounded-2xl bg-slate-900/80 border border-slate-800 text-white text-sm placeholder:text-slate-600 focus:outline-none focus:border-cyan-500/60 focus:ring-1 focus:ring-cyan-500/40 transition-all"
           />
@@ -88,7 +91,8 @@ export function RegisterForm() {
             name="password"
             type="password"
             required
-            placeholder="En az 6 karakter"
+            autoComplete="new-password"
+            placeholder={t("auth.passwordPlaceholder")}
             className="w-full pl-10 pr-4 py-3 rounded-2xl bg-slate-900/80 border border-slate-800 text-white text-sm placeholder:text-slate-600 focus:outline-none focus:border-cyan-500/60 focus:ring-1 focus:ring-cyan-500/40 transition-all"
           />
         </div>
@@ -110,7 +114,7 @@ export function RegisterForm() {
       </button>
 
       <div className="text-center pt-2 text-xs text-slate-400">
-        <span>Zaten hesabınız var mı? </span>
+        <span>{t("auth.alreadyHaveAccount")} </span>
         <Link href="/login" className="text-cyan-400 font-bold hover:underline">
           {t("auth.loginBtn")}
         </Link>

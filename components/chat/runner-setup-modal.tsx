@@ -47,7 +47,7 @@ export function RunnerSetupModal({
   const [osTab, setOsTab] = useState<"mac" | "windows">("mac");
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [origin, setOrigin] = useState<string>(
-    "https://devstudio-51645421078.europe-west1.run.app"
+    "https://devstudio.bugunai.com"
   );
   const [isOnline, setIsOnline] = useState<boolean>(initialOnline);
   const [deviceName, setDeviceName] = useState<string>(initialDeviceName);

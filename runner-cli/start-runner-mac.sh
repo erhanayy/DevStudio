@@ -5,7 +5,7 @@
 set -u
 
 TOKEN=""
-SERVER_URL="${DEVSTUDIO_URL:-https://devstudio-51645421078.europe-west1.run.app}"
+SERVER_URL="${DEVSTUDIO_URL:-https://devstudio.bugunai.com}"
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 RUNNER_FILE="${SCRIPT_DIR}/devstudio-runner.mjs"
 

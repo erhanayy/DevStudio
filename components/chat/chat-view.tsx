@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
+import Link from "next/link";
 import {
   Send,
   Paperclip,
@@ -904,6 +905,66 @@ export function ChatView({
 
         {/* Mesaj Akışı (Sıfır Yatay Kaydırma) */}
         <div ref={scrollContainerRef} className="flex-1 overflow-y-auto overflow-x-hidden min-h-0 p-3 sm:p-6 space-y-4 overscroll-contain w-full max-w-full">
+          {projects.length === 0 && (
+            <div className="max-w-2xl mx-auto w-full rounded-3xl bg-slate-900/95 border border-cyan-500/30 p-5 sm:p-6 shadow-2xl space-y-4">
+              <div className="space-y-1">
+                <h2 className="text-base sm:text-lg font-black text-white flex items-center gap-2">
+                  <Sparkles className="w-5 h-5 text-cyan-400 shrink-0" />
+                  <span>{t("onboarding.title")}</span>
+                </h2>
+                <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                  {t("onboarding.desc")}
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div className="p-4 rounded-2xl bg-slate-950/90 border border-slate-800 space-y-3 flex flex-col justify-between">
+                  <div className="space-y-1">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-xs font-extrabold text-cyan-300">
+                        {t("onboarding.step1Title")}
+                      </span>
+                      <span
+                        className={`w-2.5 h-2.5 rounded-full shrink-0 ${
+                          runnerOnline ? "bg-emerald-400 animate-pulse" : "bg-rose-500"
+                        }`}
+                      />
+                    </div>
+                    <p className="text-[11px] text-slate-400 leading-relaxed">
+                      {runnerOnline ? t("onboarding.step1Done") : t("onboarding.step1Pending")}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setSetupModalOpen(true)}
+                    className="w-full min-h-[44px] px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-bold text-xs inline-flex items-center justify-center gap-2 cursor-pointer transition-colors"
+                  >
+                    <Laptop className="w-4 h-4 text-cyan-400 shrink-0" />
+                    <span>{t("onboarding.step1Btn")}</span>
+                  </button>
+                </div>
+
+                <div className="p-4 rounded-2xl bg-slate-950/90 border border-cyan-500/40 space-y-3 flex flex-col justify-between">
+                  <div className="space-y-1">
+                    <span className="text-xs font-extrabold text-emerald-300 block">
+                      {t("onboarding.step2Title")}
+                    </span>
+                    <p className="text-[11px] text-slate-400 leading-relaxed">
+                      {t("onboarding.step2Desc")}
+                    </p>
+                  </div>
+                  <Link
+                    href="/projects"
+                    className="w-full min-h-[44px] px-4 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-black text-xs inline-flex items-center justify-center gap-2 transition-all shadow-lg shadow-cyan-500/20"
+                  >
+                    <FolderGit2 className="w-4 h-4 shrink-0" />
+                    <span>{t("onboarding.step2Btn")}</span>
+                  </Link>
+                </div>
+              </div>
+            </div>
+          )}
+
           {messages.map((msg) => {
             const isUser = msg.role === "user";
             const isRunner = msg.role === "runner";
@@ -1094,12 +1155,17 @@ export function ChatView({
                     }`.trim()
                   : `${currentProject?.name || ""} ${t("chat.placeholderCloud")}`.trim()
               }
-              disabled={isSending || Boolean(activeLocalJob)}
+              disabled={isSending || Boolean(activeLocalJob) || projects.length === 0}
               className="flex-1 min-w-0 bg-slate-900/90 border border-slate-800 focus:border-cyan-500/80 rounded-2xl px-3.5 sm:px-4 py-3 sm:py-3.5 text-sm text-white placeholder-slate-500 focus:outline-none transition-all shadow-inner"
             />
             <button
               type="submit"
-              disabled={isSending || Boolean(activeLocalJob) || (!input.trim() && !selectedFile)}
+              disabled={
+                isSending ||
+                Boolean(activeLocalJob) ||
+                projects.length === 0 ||
+                (!input.trim() && !selectedFile)
+              }
               className="px-4 sm:px-5 py-3 sm:py-3.5 rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-black text-sm transition-all shadow-lg shadow-cyan-500/20 disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center cursor-pointer shrink-0 min-w-[44px] min-h-[44px]"
             >
               <Send className="w-4 h-4" />

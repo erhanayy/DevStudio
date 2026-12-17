@@ -20,7 +20,7 @@ const SESSIONS_FILE = path.join(HOME_DIR, ".devstudio-runner-sessions.json");
 const args = process.argv.slice(2);
 let token = process.env.DEVSTUDIO_TOKEN || "";
 let serverUrl =
-  process.env.DEVSTUDIO_URL || "https://devstudio-51645421078.europe-west1.run.app";
+  process.env.DEVSTUDIO_URL || "https://devstudio.bugunai.com";
 
 for (const arg of args) {
   if (arg.startsWith("--token=")) {
